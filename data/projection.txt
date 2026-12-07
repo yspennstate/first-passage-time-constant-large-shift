@@ -1,0 +1,2 @@
+2 180 strict lower 45 strict upper 94
+3 180 strict lower 27 strict upper 103

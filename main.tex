@@ -1,0 +1,219 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[First passage percolation after a large shift]{The axial time constant of first passage percolation after a large common shift}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We show that for first passage percolation on $\Z^d$, $d\ge2$, with independent edge weights $r+X$, where $X$ is bounded, the time constant in a coordinate direction satisfies $\mu(r+X;e_1)=r+\E X-\kappa_{d-1}\Var(X)/r+o(1/r)$ as $r\to\infty$. Here $\kappa_{d-1}\in[1/2,\infty)$ is the growth rate of a Brownian row-switching problem with a unit toll per transverse step. As a consequence, if $F$ and $G$ are distinct bounded laws with $F$ smaller than $G$ in the increasing concave order, then $\mu(r+F;e_1)<\mu(r+G;e_1)$ for all sufficiently large $r$, with no condition on the masses of the minimum atoms. This gives a partial answer to Question~3 of Auffinger, Damron and Hanson in dimension $d\ge3$: the comparison holds after a sufficiently large common shift; the question for a prescribed shift remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In first passage percolation on $\Z^d$ the nearest-neighbour edges carry independent passage times with a common law, $T(x,y)$ is the minimal total time of a path from $x$ to $y$, and the time constant in direction $e_1$ is $\mu=\lim_nT(0,ne_1)/n$. Van den Berg and Kesten~\cite{vdBK93} proved that $\mu$ strictly decreases when the weight law is replaced by a strictly more variable one, under a condition on the atom at the minimum of the support; Marchand~\cite{Mar02} completed the planar case. The survey of Auffinger, Damron and Hanson records the remaining regime, in $d\ge3$ when the minimum atom has mass at least the oriented percolation threshold, as open~\cite[Question~3]{ADH17}. In van den Berg and Kesten's theorem the condition concerns the atom at the minimum of the less variable law. In the plane the strict inequality in direction $e_1$ is known whenever the shifted laws have positive minimum~\cite{Mar02}, so the new content of Corollary~\ref{cor:strict} below is $d\ge3$. Here $r$ denotes the common shift, not the minimum of the support as in~\cite{vdBK93,ADH17}. Shifted weights in first passage percolation were also studied by Krishnan, Rassoul-Agha and Sepp\"al\"ainen~\cite{KRS21}, in connection with geodesic length.
+
+We consider weights $r+X$ with $X$ bounded and a large common shift $r$.
+
+\begin{theorem}\label{thm:expansion}
+Let $d\ge2$, $q=d-1$, and let $X$ be a bounded random variable. Then, as $r\to\infty$,
+\[
+ \mu(r+X;e_1)=r+\E X-\kappa_q\frac{\Var(X)}r+o(1/r),
+\]
+where $\kappa_q\in[1/2,\infty)$ depends only on $q$ and is defined in~\eqref{eq:kappa}.
+\end{theorem}
+
+\begin{corollary}\label{cor:strict}
+Let $F\ne G$ be bounded laws with $F$ smaller than $G$ in the increasing concave order. Then $\mu(r+F;e_1)<\mu(r+G;e_1)$ for all sufficiently large $r$.
+\end{corollary}
+
+\begin{proof}
+Let $X\sim F$, $Y\sim G$. The increasing concave order gives $\E X\le\E Y$. If $\E X<\E Y$, the first two terms of Theorem~\ref{thm:expansion} decide. If $\E X=\E Y$, the order is the concave order, so by Strassen's theorem~\cite{Str65} there is a coupling with $\E[X\mid Y]=Y$, and then $\Var(X)-\Var(Y)=\E(X-Y)^2>0$ since $F\ne G$; since $\kappa_q>0$, the third term decides.
+\end{proof}
+
+The threshold for $r$ depends on both laws. The mechanism is a projection of first passage paths onto sequences of rows, which turns the problem into an optimal row-switching problem with toll $r$ per transverse step; at large toll its value is governed by a Brownian limit.
+
+\section{Projection onto row sequences}\label{sec:projection}
+
+Write sites as $(k,y)$ with $k\in\Z$ and $y\in\Z^q$, and let $\xi_{(k,y)}=\E X-X_e$ for the edge $e$ from $(k,y)$ to $(k+1,y)$. For rows $y_0,\dots,y_{n-1}\in\Z^q$ let
+\[
+ J=|y_0|_1+\sum_{k=1}^{n-1}|y_k-y_{k-1}|_1+|y_{n-1}|_1,\qquad H_n(t;\xi)=\sup_{y_0,\dots,y_{n-1}}\Big[\sum_{k=0}^{n-1}\xi_{(k,y_k)}-tJ\Big].
+\]
+
+\begin{lemma}\label{lem:projection}
+Let $X\in[a,b]$ almost surely and $r+a>0$. Then, deterministically,
+\[
+ H_n(r+b;\xi)\le n(r+\E X)-T(0,ne_1)\le H_n(r+a;\xi).
+\]
+\end{lemma}
+
+\begin{proof}
+From a path from $0$ to $ne_1$ keep the edges by which it first enters the levels $k=1,\dots,n$; their rows form a sequence as above. The discarded pieces contain at least $J$ transverse steps, because their transverse displacements connect the kept rows and the two endpoints in order, and every discarded step costs at least $r+a\ge0$. This gives the upper bound, also for paths that leave the slab of levels between the endpoints. Conversely each row sequence is realized by a path using its forward edges and exactly $J$ transverse steps, each of cost at most $r+b$.
+\end{proof}
+
+For rewards that are independent over sites, the values of row paths that start and end on row zero are superadditive over disjoint time intervals, so by the subadditive ergodic theorem~\cite{Kin73} $h(t;\xi)=\lim_nH_n(t;\xi)/n$ exists almost surely and is deterministic whenever $\E H_n\le Cn$.
+
+\section{The Brownian switching problem}\label{sec:brownian}
+
+Let $(B_y)_{y\in\Z^q}$ be independent standard Brownian motions. For $T>0$ let $S(T)$ be the supremum, over piecewise constant paths $y(\cdot):[0,T]\to\Z^q$ with finitely many jumps, starting and ending at $0$, of the sum of the increments of $B_{y(s)}$ over the intervals of constancy minus the total number of unit transverse steps (several steps may occur at one time). Put
+\begin{equation}\label{eq:kappa}
+ \kappa_q=\lim_{N\to\infty}\frac{\E S(N)}N=\sup_{N\ge1}\frac{\E S(N)}N .
+\end{equation}
+
+\begin{lemma}\label{lem:kappa}
+$0<\kappa_q<\infty$.
+\end{lemma}
+
+\begin{proof}
+The limit exists and equals the supremum by superadditivity. Let $M_j(T)$ be the supremum of the increment sums without toll over paths from $0$ with at most $j$ unit jumps. It is the supremum of a centred Gaussian process with variance $T$; rounding the jump times to a grid of mesh $\epsilon^2/(2j)$ moves each path by at most $\epsilon$ in the canonical metric, and there are at most $(2q+1)^j\binom{G+j}{j}$ rounded paths for a grid of $G$ points. With mesh $\delta=\epsilon^2/(2j)$ and $G=2jT/\epsilon^2$ this gives $\log N(\sqrt T u)\le j[\log(2q+1)+\log(e(1+2/u^2))]$, in which $T$ cancels, so Dudley's entropy bound~\cite[Theorem~1.3.3]{AT07} gives $\E M_j(T)\le C_q\sqrt{T(j+1)}$ (paths are right-continuous, so the supremum may be taken over a countable set), and the Borell--TIS inequality~\cite[Theorem~2.1.1]{AT07} gives $\Pb(M_j(T)>\E M_j(T)+u)\le e^{-u^2/(2T)}$. For $T\ge1$, paths with $j\le KT$ jumps contribute at most $M_{\lceil KT\rceil}(T)$, and for $j>KT$ with $K$ large, $\E M_j(T)\le j/2$, so the terms $\E(M_j(T)-j)_+$ sum to $O_q(T)$. Hence $\E S(T)\le C_qT$. Positivity follows from $\E S(1)\ge\E\max\{B_0(1),B_e(1)-2\}>0$. The lower bound $\kappa_q\ge1/2$ is proved in Section~\ref{sec:two-rows}.
+\end{proof}
+
+Finiteness and positivity of suprema of Brownian path integrals with jump constraints of this kind go back to Carmona, Koralov and Molchanov~\cite{CKM01} and Cranston, Mountford and Shiga~\cite{CMS02} in the parabolic Anderson model; such integrals also appear in the Anderson polymer model~\cite{CC13}. The proof of Lemma~\ref{lem:kappa} above is included for completeness.
+
+\begin{lemma}\label{lem:gauss}
+For independent standard normal rewards $Z$, $\lim_{t\to\infty}t\,h(t;Z)=\kappa_q$. Consequently $\lim_{t\to\infty}t\,h(t;\sigma Z)=\sigma^2\kappa_q$ for $\sigma\ge0$.
+\end{lemma}
+
+\begin{proof}
+By Brownian scaling, $H_n(t;Z)/t$ has the law of the toll-one Brownian optimum restricted to switching times on the grid $t^{-2}\Z$ in $[0,n/t^2]$, which is at most $S(n/t^2)$. Since $\E S(T)/T\le\kappa_q$ for all real $T>0$ (by superadditivity $m\E S(T)\le\E S(mT)\le\E S(\lceil mT\rceil)\le\kappa_q\lceil mT\rceil$, the middle step by staying on row zero on $[mT,\lceil mT\rceil]$, an increment of mean zero; let $m\to\infty$), $t\,h(t;Z)\le\kappa_q$; this also gives the hypothesis $\E H_n(t;Z)\le\kappa_qn/t$ of the subadditive ergodic theorem, and $H_n\ge\sum_k\xi_{(k,0)}$ is an integrable lower bound. Conversely, for an integer $T$ and $n=\lceil Tt^2\rceil$, every finite path on $[0,T]$ is approximated on the same Brownian environment by rounding its jump times to the grid; its value converges almost surely by continuity, and Fatou's lemma, applied after subtracting the reward of row zero, gives $\liminf_t t\,h(t;Z)\ge\E S(T)/T$. Take the supremum over $T$. Scaling the rewards by $\sigma$ gives the second statement.
+\end{proof}
+
+\section{From Gaussian to bounded rewards}\label{sec:transfer}
+
+\begin{lemma}\label{lem:transfer}
+Let $\xi$ be centred, bounded, with variance $\sigma^2$. Then $\lim_{t\to\infty}t\,h(t;\xi)=\sigma^2\kappa_q$.
+\end{lemma}
+
+\begin{proof}
+Fix large $t$ and $m=\lceil t^2\rceil$. Split each row into consecutive blocks of $m$ times (cells), and in each cell couple the bounded rewards with independent $N(0,\sigma^2)$ rewards by the Koml\'os--Major--Tusn\'ady coupling~\cite{KMT76}, independently over cells; both fields keep their laws. A cell is \emph{bad} if some partial sum of the two differs by more than $\sqrt t$; by the Koml\'os--Major--Tusn\'ady bound $\Pb(\max_{k\le m}|S_k-\sigma W_k|>C\log m+x)\le Ke^{-\lambda x}$, valid for lattice laws as well, this has probability at most $Km^{\lambda C}e^{-\lambda\sqrt t}\le Ce^{-c\sqrt t}$. The two fields are put on one probability space by attaching the Gaussian field to the given rewards through a regular conditional law. On a good cell the error of one consecutive run of a row path is at most $2\sqrt t$. On any cell the error of all visits is at most the sum $U$ of the absolute values of all rewards of both kinds in the cell; put $U=0$ on good cells. Since $U\le m\|\xi\|_\infty+\sigma\sum_k|Z_k|$ with the $Z_k$ independent standard normal, $\E e^{2U/m}\le e^{2\|\xi\|_\infty}(\E e^{2\sigma|Z|/m})^m=O(1)$ on a cell, so $\E e^{U/m}\le1+Ce^{-c'\sqrt t}$ by Cauchy--Schwarz, and $(1+Ce^{-c'\sqrt t})^{L^d}\le2$ for $L=\lceil t^4\rceil$, since $L^d\approx t^{4d}$.
+
+The cells form a $d$-dimensional grid, which we partition into boxes of side $L$. For large $t$, $\E\exp(\sum_{\text{box}}U/m)\le2$, the box sums are independent, and there are at most $C_d^b$ connected sets of $b$ boxes containing the origin box; Chernoff's inequality and the Borel--Cantelli lemma show that almost surely every such set of large size $b$ has $\sum U\le C_dmb$. A row path of length $n$ with $J$ transverse steps visits cells along a nearest-neighbour walk of at most $\lceil n/m\rceil+J+2$ steps. This walk meets at most $3^d(1+(n/m+J+3)/L)$ boxes forming a connected set (split it into pieces of length $L$, each meeting at most $3^d$ boxes). Since every such walk meets at least $n/(mL)$ boxes, the restriction to sets of large size $b$ costs nothing. The row path has at most $\lceil n/m\rceil+J+1$ runs inside single cells. So for every row path the total reward error is at most $a_t(\lceil n/m\rceil+J+2)+C_dm$ with $a_t=2\sqrt t+O_d(m/L)$, for all large $n$. Subtracting $tJ$ and optimizing,
+\[
+ h(t+a_t;\sigma Z)-a_t/m\le h(t;\xi)\le h(t-a_t;\sigma Z)+a_t/m .
+\]
+Since $a_t=o(t)$ and $a_t/m=o(1/t)$, Lemma~\ref{lem:gauss} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:expansion}]
+By Lemma~\ref{lem:projection}, $h(r+b;\xi)\le r+\E X-\mu(r+X;e_1)\le h(r+a;\xi)$, and by Lemma~\ref{lem:transfer} both sides are $\kappa_q\Var(X)/r+o(1/r)$.
+\end{proof}
+
+\section{The bound $\kappa_q\ge1/2$ and numerical checks}\label{sec:two-rows}
+
+Restrict the row paths to row $0$ and one neighbouring row, use independent symmetric $\pm1$ rewards, and take an even toll $t$, allowing a switch after each time step at cost $t$. The difference $D$ of the best scores on the two rows performs, after an initial transient, a walk on $\{-t,-t+2,\dots,t\}$ with steps $\pm2$ of probability $1/4$ each, attempted exits being held at the boundary, whose invariant law is uniform. The mean of the two scores grows by the mean reward plus half the overshoot, and an outward attempt at either boundary produces overshoot $2$ with probability $1/4$. Hence the score grows at rate $1/(2(t+1))$, and since the score ending on row zero differs from the mean score by at most $t$, $t\,h(t;\xi)\ge t/(2(t+1))$ for these rewards, of variance one. Letting $t\to\infty$ and using Lemma~\ref{lem:transfer} gives $\kappa_q\ge1/2$. Exact rational computations of this two-row process give the growth rates $1/6,1/10,1/18,1/34,1/66,1/130$ at tolls $t=2,4,8,16,32,64$, as predicted.
+
+The two inequalities of Lemma~\ref{lem:projection} were also checked against a separate dynamic program over row sequences by Dijkstra's algorithm on $360$ seeded finite boxes, $180$ in each of $d=2$ and $d=3$; in this finite-box analogue (box $13\times4^{d-1}$, endpoints $(2,1,\dots)$ and $(10,1,\dots)$, rows truncated to the box, reference row $1$) the bound with toll $r+a$ was strict in $72$ cases and the other bound in $197$.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Section~\ref{sec:two-rows} are in the repository
+\url{https://github.com/yspennstate/first-passage-time-constant-large-shift}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:expansion}, its corollary and the programs of Section~\ref{sec:two-rows} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The strict inequalities this work complements are due to van den Berg and Kesten~\cite{vdBK93} and Marchand~\cite{Mar02}, and the question to Auffinger, Damron and Hanson~\cite{ADH17}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ADH17}
+A.~Auffinger, M.~Damron and J.~Hanson,
+\emph{50 Years of First-Passage Percolation},
+University Lecture Series \textbf{68}, American Mathematical Society, 2017; arXiv:1511.03262. \url{https://doi.org/10.1090/ulect/068}
+
+\bibitem{AT07}
+R.~J.~Adler and J.~E.~Taylor,
+\emph{Random Fields and Geometry},
+Springer Monographs in Mathematics, Springer, New York, 2007.
+
+\bibitem{CC13}
+F.~Comets and M.~Cranston,
+\emph{Overlaps and pathwise localization in the Anderson polymer model},
+Stochastic Process.\ Appl.\ \textbf{123} (2013), 2446--2471. \url{https://doi.org/10.1016/j.spa.2013.02.010}
+
+\bibitem{CKM01}
+R.~Carmona, L.~Koralov and S.~Molchanov,
+\emph{Asymptotics for the almost sure Lyapunov exponent for the solution of the parabolic Anderson problem},
+Random Oper.\ Stochastic Equations \textbf{9} (2001), 77--86. \url{https://doi.org/10.1515/rose.2001.9.1.77}
+
+\bibitem{CMS02}
+M.~Cranston, T.~S.~Mountford and T.~Shiga,
+\emph{Lyapunov exponents for the parabolic Anderson model},
+Acta Math.\ Univ.\ Comenian.\ \textbf{71} (2002), 163--188.
+
+\bibitem{Kin73}
+J.~F.~C.~Kingman,
+\emph{Subadditive ergodic theory},
+Ann.\ Probab.\ \textbf{1} (1973), 883--899.
+
+\bibitem{KMT76}
+J.~Koml\'os, P.~Major and G.~Tusn\'ady,
+\emph{An approximation of partial sums of independent RV's, and the sample DF.~II},
+Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{34} (1976), 33--58.
+
+\bibitem{KRS21}
+A.~Krishnan, F.~Rassoul-Agha and T.~Sepp\"al\"ainen,
+\emph{Geodesic length and shifted weights in first-passage percolation},
+arXiv:2101.12324, 2021.
+
+\bibitem{Mar02}
+R.~Marchand,
+\emph{Strict inequalities for the time constant in first passage percolation},
+Ann.\ Appl.\ Probab.\ \textbf{12} (2002), 1001--1038. \url{https://doi.org/10.1214/aoap/1031863179}
+
+\bibitem{Str65}
+V.~Strassen,
+\emph{The existence of probability measures with given marginals},
+Ann.\ Math.\ Statist.\ \textbf{36} (1965), 423--439.
+
+\bibitem{vdBK93}
+J.~van den Berg and H.~Kesten,
+\emph{Inequalities for the time constant in first-passage percolation},
+Ann.\ Appl.\ Probab.\ \textbf{3} (1993), 56--80. \url{https://doi.org/10.1214/aoap/1177005507}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
